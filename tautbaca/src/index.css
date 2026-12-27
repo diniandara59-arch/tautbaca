@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface / Background */
+  --cream-50: #fcf9f4;
+  --cream-100: #f7f1e8;
+  --cream-200: #efe6d8;
+  --cream-300: #e3d5c1;
+  --cream-400: #d1bea3;
+  --white: #ffffff;
+
+  /* Text / Structure */
+  --brown-900: #23170e;
+  --brown-800: #332317;
+  --brown-700: #483424;
+  --brown-600: #5e4632;
+  --brown-500: #775e48;
+  --brown-400: #967c64;
+  --brown-300: #b59e87;
+
+  /* Brand / Accent */
+  --orange-500: #b85426;
+  --orange-600: #9c441c;
+  --orange-700: #7d3514;
+  --orange-200: #efc2a4;
+  --orange-100: #f9e2d2;
+  --orange-50: #fdf3ec;
+
+  /* Semantic */
+  --success: #466840;
+  --success-bg: #ebf2ea;
+  --warning: #a86919;
+  --warning-bg: #fdf4e3;
+  --error: #a43a2c;
+  --error-bg: #faece9;
+  --info: #486074;
+  --info-bg: #eceff2;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--cream-50);
+    color: var(--brown-800);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Literata', Georgia, Cambria, serif;
+    color: var(--brown-900);
+  }
+
+  * {
+    border-color: var(--cream-300);
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-cream-100 border border-cream-300 rounded-2xl;
+  }
+
+  .paper-panel {
+    @apply bg-white border border-cream-300 rounded-2xl shadow-paper;
+  }
+
+  .quote-block {
+    @apply font-serif italic text-brown-800 bg-cream-50 border-l-[3px] border-orange-500 pl-4 pr-3 py-3 rounded-r-xl leading-relaxed;
+  }
+
+  .spoiler-blur {
+    filter: blur(7px);
+    user-select: none;
+    pointer-events: none;
+    transition: filter 0.25s ease;
+  }
+
+  .spoiler-revealed {
+    filter: blur(0);
+    transition: filter 0.25s ease;
+  }
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cream-300);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cream-400);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle paper grain background helper */
+.bg-parchment-dots {
+  background-image: radial-gradient(rgba(119, 94, 72, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
